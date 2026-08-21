@@ -41,7 +41,12 @@ export const server = createServer(async (request, response) => {
 
   try {
     const input = requestSchema.parse(await readJson(request));
-    const plan = planTenantArtifact(input);
+    const plan = planTenantArtifact({
+      tenantId: input.tenantId,
+      artifactKind: input.artifactKind,
+      documentId: input.documentId,
+      contentType: input.contentType,
+    });
     await ensureTenantBucket(plan.bucket);
     const signed = await infrai.storage.object.presign(plan.bucket, plan.key, {
       op: "put",

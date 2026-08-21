@@ -10,3 +10,5 @@ const response = await fetch("http://localhost:3000/artifact-uploads", {
 });
 
 console.log(await response.json());
+
+export {};
